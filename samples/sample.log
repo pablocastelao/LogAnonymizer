@@ -1,0 +1,3 @@
+<182>1 2026-04-08T10:08:15+02:00 vpn.example.test logserver - - Src='10.20.30.41:58785' User='(analyst.one@example.test)@(LAB_DIRECTORY)' Command='Flow:TCP' Dest='172.25.11.131:443' SessionKey='sample-session-token-1234567890'
+<14>1 2026-04-08T10:05:27+02:00 vpn.example.test logserver - - EventMessage='Session Start Success' User='(analyst.one@example.test)@(LAB_DIRECTORY)' Source='198.51.100.25:58688' Url='https://vpn.example.test/login'
+<14>1 2026-04-08T10:04:41+02:00 vpn.example.test logserver - - EventMessage='Session Start Failed' User='(analyst.two@example.test)@(LAB_DIRECTORY)' Source='198.51.100.25:58688' Mac='AA:BB:CC:DD:EE:FF'

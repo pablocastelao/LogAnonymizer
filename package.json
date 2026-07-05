@@ -1,0 +1,12 @@
+{
+  "name": "log-anonymizer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "anonymize": "node node/log-anonymizer.mjs",
+    "test": "npm run test:node && npm run test:python",
+    "test:node": "node --test tests/node.test.mjs",
+    "test:python": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py'"
+  }
+}

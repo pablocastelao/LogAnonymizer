@@ -1,0 +1,44 @@
+{
+  "enabledTypes": [
+    "ipv4",
+    "ipv6",
+    "email",
+    "phone",
+    "username",
+    "url",
+    "mac",
+    "uuid",
+    "hash",
+    "dni",
+    "card",
+    "iban",
+    "domain",
+    "token",
+    "user-email",
+    "json-username",
+    "aws-arn-user"
+  ],
+  "customRules": [
+    {
+      "id": "user-email",
+      "label": "User email",
+      "replacementKind": "email",
+      "pattern": "User='\\(([^)]+)\\)@",
+      "groupIndex": 1
+    },
+    {
+      "id": "json-username",
+      "label": "JSON username",
+      "replacementKind": "username",
+      "pattern": "\"userName\"\\s*:\\s*\"([^\"]+)\"",
+      "groupIndex": 1
+    },
+    {
+      "id": "aws-arn-user",
+      "label": "AWS ARN user",
+      "replacementKind": "username",
+      "pattern": "arn:aws:iam::\\d+:user/([^\"',}\\s]+)",
+      "groupIndex": 1
+    }
+  ]
+}
