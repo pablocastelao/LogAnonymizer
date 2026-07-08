@@ -3,12 +3,11 @@ import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { promisify } from "node:util";
 
-const execFileAsync = promisify(execFile);
 const cli = resolve("node/log-anonymizer.mjs");
 const sample = resolve("samples/sample.log");
 const genericProfile = resolve("profiles/generic_default.json");
+const CLI_TIMEOUT_MS = 10000;
 
 async function tempFile(name, content = "") {
   const dir = await mkdtemp(join("/tmp", "log-anonymizer-node-"));
@@ -22,7 +21,24 @@ async function tempProfile(enabledTypes, customRules = []) {
 }
 
 async function runCli(args, options = {}) {
-  return execFileAsync(process.execPath, [cli, ...args], { cwd: resolve("."), ...options });
+  const { input, ...execOptions } = options;
+  return new Promise((resolvePromise, rejectPromise) => {
+    const child = execFile(
+      process.execPath,
+      [cli, ...args],
+      { cwd: resolve("."), timeout: CLI_TIMEOUT_MS, ...execOptions },
+      (error, stdout, stderr) => {
+        if (error) {
+          error.stdout = stdout;
+          error.stderr = stderr;
+          rejectPromise(error);
+          return;
+        }
+        resolvePromise({ stdout, stderr });
+      }
+    );
+    if (input !== undefined) child.stdin.end(input);
+  });
 }
 
 test("anonymizes common token forms", async () => {
